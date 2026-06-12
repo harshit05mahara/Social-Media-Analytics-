@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Lato', sans-serif;
+    /* --- THIS IS THE CHANGE --- */
+    /* New animated background and light default text color */
+    @apply animated-gradient-bg text-slate-300; 
+  }
+}
+
+/* Custom class for the login page background (no change) */
+@layer utilities {
+  .login-bg {
+    background-image: url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* --- NEW: Animated Gradient Background for Dashboard --- */
+  .animated-gradient-bg {
+    /* New Teal/Blue colors from your inspiration image */
+    background: linear-gradient(-45deg, #0d4c5a, #1a7f8e, #34a7b1, #1a7f8e);
+    background-size: 400% 400%;
+    animation: gradient-shift 20s ease infinite;
+  }
+}
+
+/* --- NEW: Keyframes for the animations --- */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+
+/* Styling for Recharts tooltips (Dark Mode) */
+.recharts-default-tooltip {
+    @apply rounded-lg border-slate-600 bg-slate-800 shadow-lg;
+}
+.recharts-tooltip-label {
+    @apply text-sm font-semibold text-slate-100;
+}
+.recharts-tooltip-item {
+    @apply text-sm text-slate-300;
+}
+

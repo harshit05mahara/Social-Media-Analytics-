@@ -1,0 +1,8 @@
+
+community  # python-louvain
+numpy
+pandas
+python-dateutil
+psycopg2-binary>=2.9
+networkx>=3.0,<4
+numpy>=1.24,<3

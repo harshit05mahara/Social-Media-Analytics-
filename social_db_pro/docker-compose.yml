@@ -1,0 +1,63 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: snm
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5432:5432"]
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./apps/api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/snm
+    ports: ["8000:8000"]
+    volumes: ["./apps/api:/app"]
+
+  ingestion:
+    build: ./apps/ingestion
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/snm
+    volumes: ["./apps/ingestion:/app"]
+    command: ["python", "run.py", "--simulate"]
+
+  snm:
+    build: ./apps/snm
+    depends_on:
+      # This ensures ingestion finishes before snm starts
+      ingestion:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/snm
+    volumes: ["./apps/snm:/app"]
+    # --- THIS IS THE FIX ---
+    # This command forces the job to use a 72-hour window
+    command: ["python", "snm_job.py", "--window_hours", "72"]
+
+  web:
+    build: ./frontend/web
+    depends_on: [api]
+    ports: ["3000:3000"]
+    environment:
+      VITE_API_URL: http://localhost:8000
+    volumes:
+      - ./frontend/web:/app
+      - /app/node_modules
+
+volumes:
+  dbdata:
+

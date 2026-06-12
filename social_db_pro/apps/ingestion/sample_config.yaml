@@ -1,0 +1,13 @@
+# Example config for real API ingestion (not required for simulator)
+twitter:
+  enabled: false
+  bearer_token: "YOUR_TWITTER_BEARER_TOKEN"
+  query: "(#AI OR #Tech) lang:en -is:retweet"
+  poll_interval_seconds: 30
+
+reddit:
+  enabled: false
+  client_id: "YOUR_REDDIT_CLIENT_ID"
+  client_secret: "YOUR_REDDIT_SECRET"
+  user_agent: "snm-analytics/0.1"
+  subreddits: ["technology", "news", "MachineLearning"]

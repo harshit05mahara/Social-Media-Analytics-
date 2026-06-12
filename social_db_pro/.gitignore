@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+.env.*
+dist/
+build/
+.cache/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+.vscode/
+.DS_Store
+
+# Vite
+frontend/web/dist/
+frontend/web/.vite/
+
+# Docker
+**/.python_packages
+**/.mypy_cache
+**/.ruff_cache
+**/.pytest_cache
+**/.coverage
+**/.eggs
+**/*.egg-info
